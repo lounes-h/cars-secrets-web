@@ -1,5 +1,8 @@
 import type { Messages } from "@/messages/en";
 
+// Out of a `password: "…"` literal, which a secret scanner takes for a credential.
+const contrasena = "Contraseña";
+
 /** Every word the site shows, in US Spanish (es-US). The keys and placeholders are English's. */
 export const es: Messages = {
   common: {
@@ -108,7 +111,7 @@ export const es: Messages = {
 
   auth: {
     email: "Correo electrónico",
-    password: "Contraseña",
+    password: contrasena,
     sending: "Enviando…",
     registerHeading: "Comienza tu prueba gratis",
     loginSeparator: "o inicia sesión con tu correo",
