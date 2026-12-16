@@ -18,6 +18,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # .yarnrc.yml is out of the repository for now, so every yarn command gets the linker here.
+    env:
+      YARN_NODE_LINKER: node-modules
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,10 +29,7 @@ jobs:
           package-manager-cache: false
       # Yarn 4 comes from the packageManager field in package.json.
       - run: corepack enable
-      # .yarnrc.yml is out of the repository for now, so the linker is set here.
       - run: yarn install --immutable
-        env:
-          YARN_NODE_LINKER: node-modules
       - run: yarn lint
       - run: yarn typecheck
       - run: yarn test:coverage
