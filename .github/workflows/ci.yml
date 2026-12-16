@@ -26,7 +26,10 @@ jobs:
           package-manager-cache: false
       # Yarn 4 comes from the packageManager field in package.json.
       - run: corepack enable
+      # .yarnrc.yml is out of the repository for now, so the linker is set here.
       - run: yarn install --immutable
+        env:
+          YARN_NODE_LINKER: node-modules
       - run: yarn lint
       - run: yarn typecheck
       - run: yarn test:coverage

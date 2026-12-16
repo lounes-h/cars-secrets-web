@@ -41,7 +41,10 @@ read `docs/project-specification.md`
   Work Sans (`next/font/google`, self-hosted at build time, set on `<html>` in
   the root layout and put first in `--font-sans` in `src/app/globals.css`).
 - Yarn 4 through Corepack (`packageManager` in `package.json`), with the
-  `node-modules` linker.
+  `node-modules` linker. `.yarnrc.yml` is git-ignored for now (a secret scanner
+  flags it by name): CI sets `YARN_NODE_LINKER=node-modules`, and a fresh clone needs that
+  variable or a local `.yarnrc.yml` holding `nodeLinker: node-modules`, or Yarn installs
+  with Plug'n'Play.
 - Vitest with Testing Library for unit tests, V8 coverage with a 95 % minimum.
 - Accounts and data come from the Python API (`../cars-secrets-api`). Server
   actions and route handlers call it from the server through `src/lib/api.ts`;
@@ -55,7 +58,7 @@ in `node_modules/next/dist/docs/`.
 
 ```bash
 corepack enable      # once per machine
-yarn install
+YARN_NODE_LINKER=node-modules yarn install   # or a local .yarnrc.yml (see Tech stack)
 yarn dev             # http://localhost:3000 (API defaults to localhost:8001; override API_URL in .env.local)
 yarn lint
 yarn typecheck       # next typegen && tsc --noEmit

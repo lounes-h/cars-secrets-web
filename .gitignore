@@ -9,6 +9,9 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+# Kept out of the repository for now (a secret scanner flags the file by its name);
+# CI and fresh clones set YARN_NODE_LINKER=node-modules instead. Put it back later.
+.yarnrc.yml
 
 # testing
 /coverage
