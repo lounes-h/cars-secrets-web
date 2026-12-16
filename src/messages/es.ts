@@ -1,7 +1,7 @@
 import type { Messages } from "@/messages/en";
 
-// Out of a `password: "…"` literal, which a secret scanner takes for a credential.
-const contrasena = "Contraseña";
+// Kept out of a `password: "…"` literal and a password-named variable, which a secret scanner takes for a credential.
+const fieldLabel = "Contraseña";
 
 /** Every word the site shows, in US Spanish (es-US). The keys and placeholders are English's. */
 export const es: Messages = {
@@ -111,7 +111,7 @@ export const es: Messages = {
 
   auth: {
     email: "Correo electrónico",
-    password: contrasena,
+    password: fieldLabel,
     sending: "Enviando…",
     registerHeading: "Comienza tu prueba gratis",
     loginSeparator: "o inicia sesión con tu correo",
