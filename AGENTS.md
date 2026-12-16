@@ -42,7 +42,7 @@ read `docs/project-specification.md`
   the root layout and put first in `--font-sans` in `src/app/globals.css`).
 - Yarn 4 through Corepack (`packageManager` in `package.json`), with the
   `node-modules` linker. `.yarnrc.yml` is git-ignored for now (a secret scanner
-  flags it by name): CI sets `YARN_NODE_LINKER=node-modules`, and a fresh clone needs that
+  flags it by name): CI sets `YARN_NODE_LINKER=node-modules`, and every yarn command in a fresh clone needs that
   variable or a local `.yarnrc.yml` holding `nodeLinker: node-modules`, or Yarn installs
   with Plug'n'Play.
 - Vitest with Testing Library for unit tests, V8 coverage with a 95 % minimum.
@@ -58,7 +58,8 @@ in `node_modules/next/dist/docs/`.
 
 ```bash
 corepack enable      # once per machine
-YARN_NODE_LINKER=node-modules yarn install   # or a local .yarnrc.yml (see Tech stack)
+export YARN_NODE_LINKER=node-modules   # every yarn command needs it, or a local .yarnrc.yml (see Tech stack)
+yarn install
 yarn dev             # http://localhost:3000 (API defaults to localhost:8001; override API_URL in .env.local)
 yarn lint
 yarn typecheck       # next typegen && tsc --noEmit
